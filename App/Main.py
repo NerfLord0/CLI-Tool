@@ -1,7 +1,7 @@
 from Employee import Employee
-from Manager import Manager
-from Developer import Developer
-from Intern import Intern
+from ModifiedManager import ModifiedManager
+from ModifiedDeveloper import ModifiedDeveloper
+from ModifiedIntern import ModifiedIntern
 
 class Main:
     _employees: list[Employee] = []
@@ -9,7 +9,7 @@ class Main:
     @staticmethod
     def main():
         choice = 0
-        while choice != 6:
+        while choice != 8:
             Main._printMenu()
             print("Enter choice: ")
             choice = Main._readInt()
@@ -25,6 +25,10 @@ class Main:
             elif choice == 5:
                 Main._showTotalPayroll()
             elif choice == 6:
+                Main._findEmployeeById()
+            elif choice == 7:
+                Main._giveRaise()
+            elif choice == 8:
                 print("Exiting... Bye")
             else:
                 print("Invalid choice, try again.")
@@ -37,8 +41,9 @@ class Main:
         print("3. Add Intern")
         print("4. Show All Employees")
         print("5. Show Total Payroll")
-        print("6. Exit")
-        print("Enter choice: ")
+        print("6. Find Employee by ID")
+        print("7. Give Raise")
+        print("8. Exit")
 
     @staticmethod
     def _addManager():
@@ -49,7 +54,7 @@ class Main:
         salary = Main._readDouble()
         print("Bonus: ")
         bonus = Main._readDouble()
-        Main._employees.append(Manager(name, emp_id, salary, bonus))
+        Main._employees.append(ModifiedManager(name, emp_id, salary, bonus))
         print("Manager added!")
 
     @staticmethod
@@ -61,7 +66,7 @@ class Main:
         salary = Main._readDouble()
         print("Project Completed")
         projects = Main._readInt()
-        Main._employees.append(Developer(name, emp_id, salary, projects))
+        Main._employees.append(ModifiedDeveloper(name, emp_id, salary, projects))
         print("Developer added!")
 
     @staticmethod    
@@ -71,7 +76,7 @@ class Main:
         emp_id = Main._readInt()
         print("Stipend: ")
         stipend = Main._readDouble()
-        Main._employees.append(Intern(name, emp_id, stipend))
+        Main._employees.append(ModifiedIntern(name, emp_id, stipend))
         print("Intern added!")
 
     @staticmethod
@@ -90,6 +95,38 @@ class Main:
             total += emp.calculateSalary()
         
         print(f"Total Payroll: Rs. {total}")
+
+    @staticmethod
+    def _findEmployeeById():
+        print("Enter Employee ID: ")
+        emp_id = Main._readInt()
+
+        for emp in Main._employees:
+            if emp.getId() == emp_id:
+                emp.printDetails()
+                return
+
+        print("Employee not found.")
+
+    @staticmethod
+    def _giveRaise():
+        print("Enter Employee ID: ")
+        emp_id = Main._readInt()
+
+        for emp in Main._employees:
+            if emp.getId() == emp_id:
+                print("Enter raise amount: ")
+                amount = Main._readDouble()
+
+                if emp.giveRaise(amount):
+                    print(f"\nRaise applied. New salary for {emp.getName()}: "
+                        f"{emp.getBaseSalary()}")
+                else:
+                    print("\nRaise amount must be positive. No changes made.")
+
+                return
+
+        print("Employee not found.")
 
     @staticmethod
     def _readInt():
