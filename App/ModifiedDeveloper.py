@@ -8,7 +8,7 @@ class ModifiedDeveloper(Employee):
     
 
     def calculateSalary(self):
-        return self.getBaseSalary() + (self.projectsCompleted * 500)
+        return self.getBaseSalary() + (self._projectsCompleted * 500)
 
     def getRole(self):
         return "Developer"
